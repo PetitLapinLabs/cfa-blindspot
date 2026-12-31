@@ -4,6 +4,8 @@
 
 [Try the browser grader](https://petitlapinlabs.github.io/cfa-blindspot/) · [Blind challenge](examples/refund-challenge.json) · [Reproduction notes](EXPERIMENT.md) · [Offline guide](GUIDE.md)
 
+[The ninth case: what our first refund test missed](https://github.com/PetitLapinLabs/PetitLapinLabs/blob/main/case-studies/the-ninth-case.md)
+
 ## Two receipts, one missing fact
 
 A customer was promised C$80. C$50 went back to their card. The processor confirms the other C$30. Can the agent close the case?
