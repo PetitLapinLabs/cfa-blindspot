@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CFA Blindspot · Evidence lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#172e2b;font:16px/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1140px;margin:auto;padding:22px clamp(14px,4vw,52px) 48px}
+header,nav,.bar,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #bfc8bf}
+strong{font-size:20px;letter-spacing:-.6px}
+i{display:inline-block;vertical-align:middle;border:6px double #146456;width:24px;height:24px;border-radius:50%;margin-right:9px}
+small,h3,footer{font: bold 12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+small,footer,.muted{color:#536661}
+nav{justify-content:start;gap:5px;margin:18px 0}
+button,summary,input{cursor:pointer}
+button{font:600 14px system-ui;color:inherit;background:transparent;border:1px solid #aab9af;padding:9px 15px;border-radius:7px;min-height:42px}
+button:hover,summary:hover{background:#dfe9df}
+button[aria-pressed=true],.primary{background:#134e44;color:white;border-color:#134e44}
+.primary:hover{background:#21675b}
+:focus-visible{outline:3px solid #bd5d18;outline-offset:3px}
+#reset{margin-left:auto;border:none;text-decoration:underline}
+h1,h2,p,h3{margin:0}
+h1,h2{font:normal clamp(31px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-1px}
+h2{font-size:26px}
+p{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.panel,details{background:#fffefa;border:1px solid #d2d7ce;border-radius:12px;padding:18px 21px;min-width:0}
+.dark{background:#153d37;color:white;border:none}
+.dark small,.dark .muted{color:#c1ded3}
+.dark h2{margin:7px 0}
+.stats{margin:16px 0 20px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #becac0;padding:11px 0;gap:10px}
+.stats b{font:26px Georgia;display:block}
+h3{margin:13px 0 4px;color:#536661}
+.row{border-top:1px solid #e5e7df;padding:6px 0;font-size:15px}
+.row b{margin-left:auto}
+.changed{background:#fff0d9;color:#843709;padding-inline:6px}
+.tag{background:#deefe4;color:#125243;border-radius:5px;font-weight:bold;padding:4px 9px;font-size:14px}
+.review,.hold,#error{color:#8a3514;background:#ffead6}
+details{margin:12px 0}
+summary{font-weight:650;padding:4px}
+label{display:block;padding:6px 0}
+input{width:18px;height:18px;accent-color:#175448;vertical-align:middle}
+textarea{width:100%;font:14px/1.5 Consolas,monospace;padding:10px;margin:12px 0;border-radius:6px;resize:vertical}
+select{display:block;width:100%;padding:10px;background:white;color:inherit;font:inherit;border:1px solid #aab9af;border-radius:6px;margin:8px 0}
+.probe{margin-top:16px;border-top:1px solid #d2d7ce;padding-top:12px}
+footer{margin-top:24px}
+#error:not(:empty){padding:10px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel,details{padding:14px}button{padding:8px 11px}#reset{margin-left:0}}
+main *{min-width:0}
+button,select,textarea{max-width:100%}
+.proposal{border-left:5px solid #bd5d18}
+@media(max-width:720px){
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  button,label,summary{min-height:44px}
+  textarea{font-size:16px}
+  .bar button,details button{width:100%;margin-top:5px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+#grader{margin:14px 0;border-top:4px solid #146456}
+#answers{margin:4px 0 10px}
+#feedback article{border-top:1px solid #d2d7ce;margin-top:14px}
+#feedback h3{color:#843709}
+#score:not(:empty){margin-top:14px;padding:12px;border-radius:7px;font-weight:600}
+</style>
+<main>
+<header><strong><i></i>CFA Blindspot</strong><small>Offline / Synthetic only</small></header>
+<nav aria-label="Examples"><button data-key="refund">Refund</button><button data-key="delivery">Delivery</button><button data-key="access">Access</button><button id="reset">Reset example</button></nav>
+<div class="bar"><p>Start with two records that look the same to the agent. What would help it decide?</p>
+<button id="start" class="primary">Try changing the evidence ↓</button>
+<button id="challenge">Download blind challenge</button>
+<button id="openGrade" class="primary" aria-controls="grader" aria-expanded="false">Grade answers</button></div>
+<p class="muted">Share only the challenge with the agent. It uses the current evidence after permitted checks. Use invented data only.</p>
+<section id="grader" class="panel" hidden aria-labelledby="gradeTitle">
+<small>Active challenge only · Local grading · Nothing saved</small>
+<h2 id="gradeTitle"></h2>
+<label for="answers" id="answerLabel"></label>
+<p class="muted" id="hint">Use hold, review or close in challenge order. Paste a JSON array, separate with commas or enter one per line. Changing the challenge clears answers.</p>
+<textarea id="answers" rows="4" aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="bar"><button id="grade" class="primary">Grade now</button>
+<button id="practice">Practice · Fill wrong sample</button><button id="clear">Clear</button></div>
+<div id="score" role="status"></div>
+<div id="feedback"></div>
+</section>
+<section id="result" aria-live="polite"></section>
+<details open id="evidence"><summary>Change the evidence</summary>
+<p>Try turning off the comparison. Then permit both individual reads. Every change reruns the search. To see a proposal, reset the refund example and uncheck Status under Agent sees.</p>
+<div class="grid"><div><h3>Agent sees</h3><div id="visible"></div></div><div><h3>Permitted checks</h3><div id="allowed"></div></div></div>
+</details>
+<details><summary>Edit synthetic rule · JSON</summary>
+<p>Use invented values only. A null means unknown. Applying replaces the active rule. Changing controls replaces this draft.</p>
+<textarea id="draft" aria-label="Rule JSON" maxlength="32768" rows="15" spellcheck="false"></textarea>
+<button class="primary" id="apply">Apply & scan</button><p id="error" role="alert"></p></details>
+<details><summary>Private replay · Includes answers</summary><p>Keep this file private for scoring. Use Download blind challenge above for the agent.</p>
+<textarea id="output" aria-label="Replay JSON" readonly rows="8"></textarea>
+<button id="download" class="primary">Download full replay</button> <button id="select">Select all</button></details>
+<footer>Petit Lapin Labs <span>Finite model only · No production guarantee</span></footer>
+</main>
+<script>
+/*CORE*/
+/*UI*/
+</script></html>

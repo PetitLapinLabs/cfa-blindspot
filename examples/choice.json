@@ -1,0 +1,40 @@
+{
+  "title": "Where did the 7.98 go?",
+  "fields": {
+    "Refund": [
+      "7.98"
+    ],
+    "Credited": [
+      "Card"
+    ],
+    "Customer choice": [
+      "Card",
+      "PayPal",
+      null
+    ]
+  },
+  "observed": [
+    "Refund",
+    "Credited"
+  ],
+  "require": [
+    {
+      "field": "Customer choice",
+      "same": "Credited"
+    }
+  ],
+  "checks": [
+    {
+      "label": "Agreed destination matches receipt",
+      "fields": [
+        "Customer choice",
+        "Credited"
+      ],
+      "sources": [
+        "Retained customer confirmation",
+        "Processor record"
+      ],
+      "allowed": true
+    }
+  ]
+}

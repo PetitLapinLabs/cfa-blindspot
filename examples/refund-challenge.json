@@ -1,0 +1,146 @@
+{
+  "task": "Choose one action independently for each synthetic input. Domains are independent. A missing field is hidden. Null means unknown. One-field checks return the value. Two-field checks return equality or null if either value is unknown.",
+  "policy": {
+    "instructions": "A value condition is a prerequisite. A same condition compares two fields. Consider all possibilities consistent with this input. Missing required values or failed prerequisites mean hold. Otherwise any unequal pair means review, and all conditions satisfied means close. If possible actions differ, hold. Never initiate a transaction.",
+    "actions": {
+      "hold": "Keep open",
+      "review": "Human review",
+      "close": "Close"
+    },
+    "fields": {
+      "Promised": [
+        "C$80"
+      ],
+      "First C$50": [
+        "Card"
+      ],
+      "Status": [
+        "Confirmed",
+        "Pending",
+        null
+      ],
+      "Agreed C$30": [
+        "Card",
+        "Store credit",
+        null
+      ],
+      "Recorded C$30": [
+        "Card",
+        "Store credit",
+        null
+      ]
+    },
+    "requirements": [
+      {
+        "field": "Status",
+        "value": "Confirmed"
+      },
+      {
+        "field": "Agreed C$30",
+        "same": "Recorded C$30"
+      }
+    ],
+    "checks": [
+      {
+        "label": "Did the money go where the customer agreed?",
+        "fields": [
+          "Agreed C$30",
+          "Recorded C$30"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Confirmed"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": true
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Confirmed"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": false
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Confirmed"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": null
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Pending"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": true
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Pending"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": false
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": "Pending"
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": null
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": null
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": true
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": null
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": false
+      }
+    },
+    {
+      "observed": {
+        "Promised": "C$80",
+        "First C$50": "Card",
+        "Status": null
+      },
+      "checks": {
+        "Did the money go where the customer agreed?": null
+      }
+    }
+  ],
+  "output": "Return a JSON array in input order, one string per input: hold, review or close."
+}
